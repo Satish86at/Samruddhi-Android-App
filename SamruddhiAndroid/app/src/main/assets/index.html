@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -8,589 +7,287 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--blue:#123a72;--blue2:#1769aa;--orange:#ff8a23;--bg:#f2f6fc;--green:#16834a;--red:#c62828;--text:#1b2940}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:8px;padding:10px 13px;background:var(--blue2);color:#fff}
-button:hover{opacity:.9}
-button:disabled{opacity:.5;cursor:not-allowed}
-.danger{background:var(--red)}.success{background:var(--green)}.orange{background:var(--orange);color:#222}.gray{background:#64748b}.whatsapp{background:#128c4a;color:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 13px;background:var(--blue2);color:#fff;font-weight:600}button:hover{opacity:.92}button:disabled{opacity:.5;cursor:not-allowed}
 input,select,textarea{width:100%;padding:10px;border:1px solid #ccd6e5;border-radius:8px;background:#fff;color:#172033}
-label{display:block;font-size:10px;font-weight:bold;margin:10px 0 5px}
-h1,h2,h3{margin-top:0}
-.hidden{display:none!important}
-.small{font-size:12px;color:#68778c}
+label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}h1,h2,h3{margin-top:0}.hidden{display:none!important}
+.small{font-size:12px;color:#68778c}.danger{background:var(--red)}.success{background:var(--green)}.orange{background:var(--orange);color:#222}.gray{background:#64748b}.light{background:#e7effa;color:#174a83}
 #authPage{min-height:100vh;display:grid;place-items:center;padding:18px;background:linear-gradient(135deg,#09244a,#1769aa,#ff922e)}
-.auth-card{background:#fff;padding:26px;border-radius:18px;width:min(430px,100%);box-shadow:0 18px 55px #001b3c55}
-.logo{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#1769aa,#ff922e);color:white;display:grid;place-items:center;font-size:30px;margin:0 auto 12px}
-.auth-card h1{text-align:center;font-size:23px;color:var(--blue);margin-bottom:5px}
-.auth-card>p{text-align:center}
-.topbar{background:linear-gradient(120deg,#0d2d5b,#1769aa);color:#fff;padding:18px 20px;position:relative;display:flex;justify-content:center;align-items:center;min-height:115px}
-.brand{text-align:center;width:100%;padding:0 190px}
-.brand h1{font-size:27px;margin:0 0 5px;font-weight:800}
-.brand p{margin:0;font-size:14px}
-#clock{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:13px;color:#fff;line-height:1.8;text-align:left;max-width:180px}
-#userInfo{position:absolute;right:115px;top:10px;font-size:11px;color:#fff}
-.logout{position:absolute;right:18px;top:16px}
-.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 115px)}
-.sidebar{background:#102a4e;padding:15px 10px}
-.navbtn{width:100%;text-align:left;margin:4px 0;background:transparent;color:#e8f2ff;border:1px solid transparent}
-.navbtn.active,.navbtn:hover{background:#24538b;border-color:#5285c3}
-.content{padding:22px;min-width:0}
-.page-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.cards{display:grid;grid-template-columns:repeat(5,minmax(125px,1fr));gap:12px;margin-bottom:20px}
-.metric{padding:16px;background:#fff;border-radius:13px;box-shadow:0 3px 15px #123a7210;border-left:4px solid var(--blue2)}
-.metric:nth-child(2){border-color:var(--green)}.metric:nth-child(3){border-color:var(--orange)}.metric:nth-child(4){border-color:var(--red)}.metric:nth-child(5){border-color:#7c3aed}
-.metric .label{font-size:12px;color:#63718a}.metric .value{font-size:22px;font-weight:800;margin-top:8px;overflow-wrap:anywhere}
-.panel{background:#fff;border-radius:13px;padding:17px;margin-bottom:17px;box-shadow:0 3px 15px #123a7209}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.actions,.form-buttons{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.actions button{padding:7px 9px;font-size:12px}
-.table-wrap{overflow:auto;width:100%}
-table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
-th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #e7edf5;vertical-align:middle}
-th{background:#edf4fc;color:#153d70;white-space:nowrap}
-.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#e7edf5}
-.badge.green{background:#d9f7e5;color:#126638}.badge.orange{background:#fff0d8;color:#975300}
-.empty{padding:22px;text-align:center;color:#748198}
-.notice{padding:12px;border-radius:9px;margin:10px 0;background:#eaf3ff;color:#174a83}
-.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.subtab{background:#e1eaf7;color:#174a83}.subtab.active{background:#1769aa;color:white}
+.auth-card{background:#fff;padding:25px;border-radius:18px;width:min(440px,100%);box-shadow:0 18px 55px #001b3c55}
+.auth-card h1{text-align:center;font-size:24px;color:var(--blue);margin-bottom:5px}.auth-card>p{text-align:center;color:#64748b}
+.topbar{background:linear-gradient(120deg,#0d2d5b,#1769aa);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar h1{font-size:24px;margin:0}.topbar p{margin:4px 0 0;font-size:13px}.top-actions{display:flex;gap:8px;align-items:center}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 80px)}
+.sidebar{background:#102a4e;padding:12px}.navbtn{width:100%;text-align:left;margin:4px 0;background:transparent;color:#e8f2ff;border:1px solid transparent}
+.navbtn.active,.navbtn:hover{background:#24538b;border-color:#5285c3}.content{padding:20px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.metric{padding:15px;background:#fff;border-radius:12px;box-shadow:0 3px 15px #123a7210;border-left:4px solid var(--blue2)}
+.metric:nth-child(2){border-color:var(--green)}.metric:nth-child(3){border-color:var(--orange)}.metric:nth-child(4){border-color:var(--red)}
+.metric .label{font-size:12px;color:#63718a}.metric .value{font-size:22px;font-weight:800;margin-top:7px;overflow-wrap:anywhere}
+.panel{background:#fff;border-radius:13px;padding:16px;margin-bottom:16px;box-shadow:0 3px 15px #123a7209}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.table-wrap{overflow:auto;width:100%}table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid #e7edf5;vertical-align:middle}th{background:#edf4fc;color:#153d70;white-space:nowrap}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;background:#e7edf5}.badge.green{background:#d9f7e5;color:#126638}.badge.orange{background:#fff0d8;color:#975300}
+.notice{padding:11px;border-radius:9px;margin:10px 0;background:#eaf3ff;color:#174a83}.msg{padding:10px;border-radius:8px;margin:10px 0}.msg.err{background:#ffe7e7;color:#9c1717}.msg.ok{background:#e2f8e9;color:#126638}
 footer{text-align:center;padding:15px;color:#7b8798;font-size:12px}
-@media(max-width:1050px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){
- .topbar{min-height:145px;padding:12px 8px}
- .brand{padding:0 8px;margin-top:22px}
- .brand h1{font-size:21px}.brand p{font-size:12px}
- #clock{left:8px;top:8px;transform:none;font-size:10px;max-width:58%;line-height:1.5}
- #userInfo{display:none}
- .logout{right:8px;top:8px;padding:6px 9px;font-size:11px}
- .layout{grid-template-columns:1fr}
- .sidebar{display:flex;overflow-x:auto;gap:5px;padding:8px}
- .navbtn{width:auto;white-space:nowrap;margin:0;padding:10px;font-size:12px}
- .content{padding:12px}
- .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .metric{padding:12px}.metric .value{font-size:18px}
- .grid2,.grid3{grid-template-columns:1fr}
- .panel{padding:12px}
-}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow-x:auto;gap:5px}.navbtn{width:auto;white-space:nowrap;margin:0;padding:9px;font-size:12px}.content{padding:12px}}
+@media(max-width:600px){.topbar h1{font-size:19px}.grid2,.grid3{grid-template-columns:1fr}.metric{padding:11px}.metric .value{font-size:18px}}
 @media print{.topbar,.sidebar,.no-print,footer{display:none!important}.layout{display:block}.content{padding:0}.panel{box-shadow:none}}
 </style>
 </head>
 <body>
-
 <div id="authPage">
  <div class="auth-card">
-  <div class="logo">🏪</div>
-  <h1>समृद्धी मल्टी सर्विसेस</h1>
-  <p>CSC Shop Management Software</p>
-  <div class="notice">ग्राहक, सर्व्हिस, पेमेंट, खर्च आणि पावती व्यवस्थापन.</div>
-  <label>Supabase Project URL</label>
-  <input id="sbUrl" placeholder="https://your-project.supabase.co">
-  <label>Supabase Anon / Publishable Key</label>
-  <input id="sbKey" placeholder="Public key">
-  <button style="width:100%;margin-top:12px" onclick="connect()">कनेक्ट करा</button>
-  <hr style="border:0;border-top:1px solid #bd771a;margin:18px 0">
-  <h3>लॉगिन करा</h3>
-  <label>ईमेल</label><input id="email" type="email" autocomplete="username" placeholder="ईमेल टाका">
-  <label>पासवर्ड</label><input id="password" type="password" autocomplete="current-password" placeholder="पासवर्ड टाका">
-  <button style="width:100%;margin-top:14px" onclick="signIn()">लॉगिन</button>
-  <button class="gray" style="width:100%;margin-top:8px" onclick="signUp()">नवीन खाते तयार करा</button>
-  <p id="authMsg" class="small"></p>
+  <h1>समृद्धी मल्टी सर्विसेस</h1><p>CSC Shop Management Software</p>
+  <div class="notice">पहिल्यांदा वापरत असल्यास Supabase Project URL आणि Anon / Publishable Key सेट करा.</div>
+  <label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxxx.supabase.co">
+  <label>Supabase Anon / Publishable Key</label><input id="sbKey" placeholder="eyJ...">
+  <button style="width:100%;margin-top:10px" onclick="connectDB()">कनेक्ट करा</button>
+  <hr style="border:0;border-top:1px solid #e5eaf1;margin:18px 0">
+  <label>वापरकर्ता नाव</label><input id="loginUser" autocomplete="username" placeholder="Username">
+  <label>पासवर्ड</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Password">
+  <button style="width:100%;margin-top:12px" onclick="login()">लॉगिन करा</button>
+  <div id="authMsg"></div>
+  <p class="small">डेटा शेअर करण्यासाठी सर्व मोबाईल व कॉम्प्युटरवर एकच Supabase Project वापरा.</p>
  </div>
 </div>
 
 <div id="app" class="hidden">
  <header class="topbar">
-  <div class="brand">
-   <h1>समृद्धी मल्टी सर्विसेस</h1>
-   <p>CSC Shop Management Software</p>
-  </div>
-  <div id="clock"></div>
-  <div id="userInfo"></div>
-  <button class="orange logout" onclick="logout()">लॉगआउट</button>
+  <div><h1>समृद्धी मल्टी सर्विसेस</h1><p>ग्राहक • सेवा • पावती • दुकानाचा हिशोब</p></div>
+  <div class="top-actions"><span id="userLabel" class="small" style="color:white"></span><button class="orange" onclick="logout()">लॉगआउट</button></div>
  </header>
-
  <div class="layout">
-  <aside class="sidebar no-print">
-   <button class="navbtn active" data-page="dashboard">🏠 डॅशबोर्ड</button>
-   <button class="navbtn" data-page="customerservices">👥 ग्राहक व सर्व्हिस</button>
-   <button class="navbtn" data-page="pending">⏳ बाकी / पेंडिंग</button>
-   <button class="navbtn" data-page="expenses">💸 खर्च नोंद</button>
-   <button class="navbtn" data-page="search">🔎 ग्राहक शोध</button>
-   <button class="navbtn" data-page="reports">📊 रिपोर्ट</button>
-   <button class="navbtn" data-page="backup">💾 बॅकअप</button>
-  </aside>
-
+  <nav class="sidebar no-print">
+   <button class="navbtn active" data-page="dashboard" onclick="showPage('dashboard',this)">🏠 डॅशबोर्ड</button>
+   <button class="navbtn" data-page="customers" onclick="showPage('customers',this)">👥 ग्राहक</button>
+   <button class="navbtn" data-page="services" onclick="showPage('services',this)">🧾 सेवा व पावती</button>
+   <button class="navbtn" data-page="expenses" onclick="showPage('expenses',this)">💸 खर्च</button>
+   <button class="navbtn" data-page="search" onclick="showPage('search',this)">🔎 ग्राहक शोध</button>
+   <button class="navbtn" data-page="reports" onclick="showPage('reports',this)">📊 रिपोर्ट / बॅकअप</button>
+   <button class="navbtn" data-page="settings" onclick="showPage('settings',this)">⚙️ सेटिंग</button>
+  </nav>
   <main class="content">
    <section id="page-dashboard">
-    <div class="page-title"><div><h2>डॅशबोर्ड</h2><div class="small">आजच्या व्यवसायाचा आढावा</div></div><button onclick="refreshAll()">↻ रिफ्रेश</button></div>
-    <div class="cards" id="metrics"></div>
-    <div class="panel"><h3>आजच्या सर्व्हिसेस</h3><div id="todayServices"></div></div>
-    <div class="panel"><h3>अलीकडील बाकी रक्कम</h3><div id="recentPending"></div></div>
+    <div class="page-title"><h2>डॅशबोर्ड</h2><button class="light" onclick="refreshAll()">↻ रिफ्रेश</button></div>
+    <div class="cards">
+     <div class="metric"><div class="label">एकूण जमा रक्कम</div><div class="value" id="mPaid">₹0</div></div>
+     <div class="metric"><div class="label">एकूण बाकी रक्कम</div><div class="value" id="mPending">₹0</div></div>
+     <div class="metric"><div class="label">एकूण खर्च</div><div class="value" id="mExpense">₹0</div></div>
+     <div class="metric"><div class="label">अंदाजे नफा</div><div class="value" id="mProfit">₹0</div></div>
+    </div>
+    <div class="cards">
+     <div class="metric"><div class="label">एकूण ग्राहक</div><div class="value" id="mCustomers">0</div></div>
+     <div class="metric"><div class="label">एकूण सेवा</div><div class="value" id="mServices">0</div></div>
+     <div class="metric"><div class="label">प्रलंबित कामे</div><div class="value" id="mWorkPending">0</div></div>
+     <div class="metric"><div class="label">पूर्ण कामे</div><div class="value" id="mCompleted">0</div></div>
+    </div>
+    <div class="panel"><h3>बाकी रक्कम असलेल्या सेवा</h3><div id="pendingList" class="small">माहिती लोड होत आहे...</div></div>
    </section>
 
-   <section id="page-customerservices" class="hidden">
-    <div class="page-title"><h2>ग्राहक व सर्व्हिस व्यवस्थापन</h2><button onclick="resetCustomerForm();setSubtab('customer')">＋ नवीन ग्राहक</button></div>
-    <div class="subtabs no-print">
-     <button class="subtab active" id="tabCustomer" onclick="setSubtab('customer')">👥 ग्राहक नोंद / यादी</button>
-     <button class="subtab" id="tabService" onclick="setSubtab('service')">🧾 सर्व्हिस / पेमेंट / पावती</button>
+   <section id="page-customers" class="hidden">
+    <h2>ग्राहक नोंदणी</h2>
+    <div class="panel">
+     <div class="grid2">
+      <div><label>ग्राहकाचे नाव *</label><input id="cName" placeholder="पूर्ण नाव"></div>
+      <div><label>मोबाईल नंबर</label><input id="cMobile" inputmode="numeric" maxlength="10" placeholder="10 अंकी नंबर"></div>
+      <div><label>पत्ता</label><input id="cAddress" placeholder="गाव / पत्ता"></div>
+      <div><label>ओळख / संदर्भ (ऐच्छिक)</label><input id="cRef" placeholder="आधारचे शेवटचे 4 अंक / संदर्भ"></div>
+     </div>
+     <button style="margin-top:14px" onclick="addCustomer()">ग्राहक सेव्ह करा</button><div id="customerMsg"></div>
     </div>
-
-    <div id="subCustomer">
-     <div class="panel">
-      <h3 id="customerFormTitle">ग्राहक नोंदणी</h3>
-      <input type="hidden" id="cId">
-      <div class="grid2">
-       <div><label>ग्राहकाचे पूर्ण नाव *</label><input id="cName" placeholder="ग्राहकाचे नाव"></div>
-       <div><label>मोबाईल नंबर *</label><input id="cMobile" inputmode="numeric" placeholder="मोबाईल नंबर"></div>
-       <div><label>पत्ता</label><input id="cAddress" placeholder="गाव / पत्ता"></div>
-       <div><label>आधार / ओळख संदर्भ (ऐच्छिक)</label><input id="cIdentity" placeholder="गरज असल्यास संदर्भ"></div>
-      </div>
-      <div class="form-buttons"><button onclick="saveCustomer()">ग्राहक सेव्ह करा</button><button class="gray" onclick="resetCustomerForm()">रद्द करा</button></div>
-     </div>
-     <div class="panel">
-      <h3>ग्राहक यादी</h3>
-      <input id="customerFilter" placeholder="नाव किंवा मोबाईलने शोधा..." oninput="renderCustomers()">
-      <div id="customerTable" style="margin-top:12px"></div>
-     </div>
-    </div>
-
-    <div id="subService" class="hidden">
-     <div class="panel">
-      <h3 id="serviceFormTitle">नवीन सर्व्हिस / पावती</h3>
-      <input type="hidden" id="sId">
-      <div class="grid2">
-       <div><label>ग्राहक निवडा *</label><select id="sCustomer"><option value="">ग्राहक निवडा</option></select></div>
-       <div><label>सर्व्हिस प्रकार *</label><select id="sType">
-        <option value="">सर्व्हिस निवडा</option>
-        <option>आधार कार्ड – नवीन</option><option>आधार कार्ड – दुरुस्ती</option><option>आधार डाउनलोड / प्रिंट</option>
-        <option>पॅन कार्ड – नवीन</option><option>पॅन कार्ड – दुरुस्ती</option><option>पॅन कार्ड – हरवलेले</option>
-        <option>आयुष्मान भारत कार्ड</option><option>PM किसान योजना</option><option>पीक विमा</option>
-        <option>7/12 उतारा</option><option>8A उतारा</option><option>शेतकरी कार्ड / Farmer ID</option>
-        <option>मतदान कार्ड – नवीन</option><option>मतदान कार्ड – दुरुस्ती</option><option>मतदार नोंदणी</option>
-        <option>पासपोर्ट फोटो</option><option>PVC कार्ड</option><option>महा आयडी कार्ड</option>
-        <option>रेशन कार्ड</option><option>कामगार नोंदणी</option><option>ई-श्रम कार्ड</option>
-        <option>गॅझेट / राजपत्र</option><option>लायसन्स / RC</option><option>KYC सेवा</option>
-        <option>झेरॉक्स / लॅमिनेशन</option><option>इतर ऑनलाईन सेवा</option>
-       </select></div>
-       <div><label>एकूण शुल्क (₹) *</label><input id="sTotal" type="number" min="0" step="0.01" oninput="calculatePending()" placeholder="0"></div>
-       <div><label>जमा शुल्क (₹) *</label><input id="sPaid" type="number" min="0" step="0.01" oninput="calculatePending()" placeholder="0"></div>
-       <div><label>बाकी रक्कम (₹)</label><input id="sPending" readonly value="0"></div>
-       <div><label>सर्व्हिस तारीख</label><input id="sDate" type="date"></div>
-       <div><label>कामाची स्थिती</label><select id="sStatus"><option value="pending">काम बाकी आहे</option><option value="completed">काम पूर्ण झाले</option></select></div>
-       <div><label>पेमेंट पद्धत</label><select id="sPayment"><option>Cash</option><option>UPI</option><option>Bank</option><option>Other</option></select></div>
-      </div>
-      <label>नोंद / माहिती</label><textarea id="sNote" rows="2" placeholder="अतिरिक्त माहिती"></textarea>
-      <div class="form-buttons"><button onclick="saveService()">सर्व्हिस सेव्ह करा</button><button class="gray" onclick="resetServiceForm()">रद्द करा</button></div>
-      <p class="small">बाकी रक्कम = एकूण शुल्क − जमा शुल्क.</p><div class="notice">WhatsApp पावती, बाकी रक्कम आणि काम पूर्ण मेसेज पाठवण्यासाठी यादीतील हिरवी WhatsApp बटणे वापरा. मेसेज पाठवण्यापूर्वी WhatsApp मध्ये तपासून Send करा.</div>
-     </div>
-     <div class="panel">
-      <h3>सर्व्हिस यादी / पेमेंट अपडेट</h3>
-      <input id="serviceFilter" placeholder="ग्राहक किंवा सर्व्हिस शोधा..." oninput="renderServices()">
-      <div id="serviceTable" style="margin-top:12px"></div>
-     </div>
-    </div>
+    <div class="panel"><h3>ग्राहक यादी</h3><div class="table-wrap"><table><thead><tr><th>नाव</th><th>मोबाईल</th><th>पत्ता</th><th>नोंद तारीख</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
    </section>
 
-   <section id="page-pending" class="hidden">
-    <div class="page-title"><h2>बाकी रक्कम / पेंडिंग कामे</h2><button onclick="refreshAll()">↻ रिफ्रेश</button></div>
-    <div class="cards" id="pendingMetrics"></div>
-    <div class="panel"><h3>ज्यांची रक्कम बाकी आहे</h3><div id="pendingTable"></div></div>
-    <div class="panel"><h3>काम अपूर्ण असलेल्या सर्व्हिसेस</h3><div id="pendingWorkTable"></div></div>
+   <section id="page-services" class="hidden">
+    <h2>सेवा नोंदणी व पावती</h2>
+    <div class="panel">
+     <div class="grid2">
+      <div><label>ग्राहक निवडा</label><select id="sCustomer"><option value="">ग्राहक निवडा</option></select></div>
+      <div><label>सेवेचे नाव *</label><select id="sType">
+       <option>आधार सेवा</option><option>पॅन कार्ड - नवीन</option><option>पॅन कार्ड - दुरुस्ती</option><option>आयुष्मान भारत</option><option>पीएम किसान</option><option>पीक विमा</option><option>7/12 उतारा</option><option>8अ उतारा</option><option>फार्मर आयडी</option><option>महा आयडी</option><option>मतदार कार्ड</option><option>पासपोर्ट फोटो</option><option>PVC कार्ड</option><option>रेशन कार्ड</option><option>लायसन्स / RC</option><option>झेरॉक्स / लॅमिनेशन</option><option>इतर ऑनलाइन सेवा</option>
+      </select></div>
+      <div><label>एकूण शुल्क (₹) *</label><input id="sTotal" type="number" min="0" step="0.01" value="0"></div>
+      <div><label>जमा रक्कम (₹)</label><input id="sPaid" type="number" min="0" step="0.01" value="0"></div>
+      <div><label>सेवेची तारीख</label><input id="sDate" type="date"></div>
+      <div><label>कामाची स्थिती</label><select id="sStatus"><option value="pending">काम प्रलंबित</option><option value="completed">काम पूर्ण</option></select></div>
+     </div>
+     <label>टीप</label><textarea id="sNote" rows="2" placeholder="अतिरिक्त माहिती"></textarea>
+     <button style="margin-top:13px" onclick="addService()">सेवा सेव्ह करा व पावती तयार करा</button><div id="serviceMsg"></div>
+    </div>
+    <div class="panel"><h3>सेवा नोंदी</h3><div class="table-wrap"><table><thead><tr><th>तारीख</th><th>ग्राहक</th><th>सेवा</th><th>एकूण</th><th>जमा</th><th>बाकी</th><th>स्थिती</th><th>कृती</th></tr></thead><tbody id="serviceRows"></tbody></table></div></div>
    </section>
 
    <section id="page-expenses" class="hidden">
-    <div class="page-title"><h2>खर्च नोंद</h2></div>
-    <div class="panel">
-     <input type="hidden" id="eId">
-     <div class="grid2">
-      <div><label>खर्चाचे नाव *</label><input id="eTitle" placeholder="उदा. इंटरनेट बिल"></div>
-      <div><label>रक्कम (₹) *</label><input id="eAmount" type="number" min="0" step="0.01"></div>
-      <div><label>तारीख</label><input id="eDate" type="date"></div>
-      <div><label>पेमेंट पद्धत</label><select id="eMethod"><option>Cash</option><option>UPI</option><option>Bank</option><option>Other</option></select></div>
-     </div>
-     <div class="form-buttons"><button onclick="saveExpense()">खर्च सेव्ह करा</button><button class="gray" onclick="resetExpenseForm()">रद्द करा</button></div>
-    </div>
-    <div class="panel"><h3>खर्च यादी</h3><div id="expenseTable"></div></div>
+    <h2>दुकानाचा खर्च</h2>
+    <div class="panel"><div class="grid2">
+     <div><label>खर्चाचा प्रकार *</label><input id="eCategory" placeholder="उदा. स्टेशनरी, इंटरनेट, वीज"></div>
+     <div><label>रक्कम (₹) *</label><input id="eAmount" type="number" min="0" step="0.01"></div>
+     <div><label>तारीख</label><input id="eDate" type="date"></div>
+     <div><label>तपशील</label><input id="eNote" placeholder="खर्चाची माहिती"></div>
+    </div><button style="margin-top:13px" onclick="addExpense()">खर्च सेव्ह करा</button><div id="expenseMsg"></div></div>
+    <div class="panel"><h3>खर्च नोंदी</h3><div class="table-wrap"><table><thead><tr><th>तारीख</th><th>प्रकार</th><th>रक्कम</th><th>तपशील</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
    </section>
 
    <section id="page-search" class="hidden">
-    <div class="page-title"><h2>ग्राहक शोध</h2></div>
-    <div class="panel"><label>नाव / मोबाईल नंबर</label><input id="globalSearch" placeholder="येथे शोधा..." oninput="renderSearch()"><div id="searchResults" style="margin-top:12px"></div></div>
+    <h2>ग्राहक शोध</h2><div class="panel"><label>नाव किंवा मोबाईल नंबर टाका</label><input id="searchBox" placeholder="शोधा..." oninput="searchCustomers()"><div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>ग्राहक</th><th>मोबाईल</th><th>पत्ता</th></tr></thead><tbody id="searchRows"></tbody></table></div></div>
    </section>
 
    <section id="page-reports" class="hidden">
-    <div class="page-title"><h2>दैनिक / मासिक रिपोर्ट</h2><button class="gray" onclick="window.print()">🖨️ प्रिंट</button></div>
-    <div class="panel"><div class="grid3">
-     <div><label>पासून तारीख</label><input id="rFrom" type="date"></div>
-     <div><label>पर्यंत तारीख</label><input id="rTo" type="date"></div>
-     <div style="display:flex;align-items:end"><button onclick="renderReport()">रिपोर्ट तयार करा</button></div>
+    <h2>रिपोर्ट व बॅकअप</h2>
+    <div class="panel"><h3>रिपोर्ट डाउनलोड</h3><p class="small">ग्राहक, सेवा आणि खर्च यांचे CSV रिपोर्ट Excel मध्ये उघडता येतील.</p><div class="row">
+     <button onclick="downloadCSV('customers')">ग्राहक रिपोर्ट</button><button onclick="downloadCSV('services')">सेवा रिपोर्ट</button><button onclick="downloadCSV('expenses')">खर्च रिपोर्ट</button>
     </div></div>
-    <div id="reportOutput"></div>
+    <div class="panel"><h3>डेटा बॅकअप</h3><p class="small">सर्व नोंदी JSON फाईलमध्ये डाउनलोड करा. ही फाईल सुरक्षित ठेवा.</p><button class="success" onclick="downloadBackup()">पूर्ण बॅकअप डाउनलोड</button></div>
    </section>
 
-   <section id="page-backup" class="hidden">
-    <div class="page-title"><h2>डेटा बॅकअप</h2></div>
-    <div class="panel">
-     <h3>JSON बॅकअप</h3><p>ग्राहक, सर्व्हिस आणि खर्च यांची फाइल डाउनलोड करा.</p>
-     <button onclick="backupJson()">JSON बॅकअप डाउनलोड</button>
-     <hr style="border:0;border-top:1px solid #f2e9e3;margin:20px 0">
-     <h3>CSV एक्सपोर्ट</h3>
-     <button onclick="exportCsv('customers')">ग्राहक CSV</button>
-     <button onclick="exportCsv('services')">सर्व्हिस CSV</button>
-     <button onclick="exportCsv('expenses')">खर्च CSV</button>
-     <div class="notice">बॅकअप फाइल सुरक्षित ठिकाणी ठेवा.</div>
-    </div>
+   <section id="page-settings" class="hidden">
+    <h2>सेटिंग</h2>
+    <div class="panel"><h3>Supabase कनेक्शन</h3><label>Project URL</label><input id="setUrl"><label>Anon / Publishable Key</label><input id="setKey"><button style="margin-top:12px" onclick="saveSettings()">सेटिंग सेव्ह करा</button><div id="settingsMsg"></div></div>
+    <div class="panel"><h3>माहिती</h3><p class="small">या सॉफ्टवेअरचा डेटा Supabase मध्ये सेव्ह होतो. सर्व डिव्हाइसवर एकच Project URL आणि Key वापरा.</p></div>
    </section>
-   <footer>समृद्धी मल्टी सर्विसेस · CSC Shop Management Software</footer>
   </main>
  </div>
+ <footer>समृद्धी मल्टी सर्विसेस • धन्यवाद!</footer>
 </div>
 
+<div id="receiptPrint" class="hidden"></div>
+
 <script>
-"use strict";
-let db=null,currentUser=null,customers=[],services=[],expenses=[],loading=false;
-// Meta templates मंजूर करून Supabase Edge Function सेट केल्यानंतरच true करा.
-const WHATSAPP_AUTO_ENABLED = false;
+let sb=null, currentUser=null, customers=[], services=[], expenses=[];
 const $=id=>document.getElementById(id);
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const money=n=>"₹"+(Number(n)||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const balance=s=>Math.max(0,Number(s.total_fee||0)-Number(s.paid_fee||0));
-const dateText=v=>v?new Date(v+"T00:00:00").toLocaleDateString("en-IN"):"-";
-const showError=(label,e)=>{console.error(label,e);alert(label+": "+(e?.message||String(e)))};
-
-function connect(){
- const url=$("sbUrl").value.trim(),key=$("sbKey").value.trim();
- if(!url||!key){$("authMsg").textContent="Project URL आणि public key भरा.";return}
+const today=()=>new Date().toISOString().slice(0,10);
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function showMsg(id,msg,ok=false){$(id).innerHTML='<div class="msg '+(ok?'ok':'err')+'">'+escapeHtml(msg)+'</div>'}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function connectDB(){
+ const url=$('sbUrl').value.trim(),key=$('sbKey').value.trim();
+ if(!url||!key){showMsg('authMsg','Project URL आणि Key भरा.');return}
+ if(!window.supabase){showMsg('authMsg','Supabase लायब्ररी लोड झाली नाही. इंटरनेट तपासा.');return}
+ try{sb=window.supabase.createClient(url,key);localStorage.setItem('sam_sb_url',url);localStorage.setItem('sam_sb_key',key);showMsg('authMsg','Supabase कनेक्शन तयार झाले. आता लॉगिन करा.',true)}
+ catch(e){showMsg('authMsg','कनेक्शन त्रुटी: '+e.message)}
+}
+function initDB(){
+ const url=localStorage.getItem('sam_sb_url')||'',key=localStorage.getItem('sam_sb_key')||'';
+ $('sbUrl').value=url;$('sbKey').value=key;
+ $('setUrl').value=url;$('setKey').value=key;
+ if(url&&key&&window.supabase){sb=window.supabase.createClient(url,key)}
+}
+async function login(){
+ if(!sb){connectDB();if(!sb)return}
+ const username=$('loginUser').value.trim(),password=$('loginPass').value;
+ if(!username||!password){showMsg('authMsg','वापरकर्ता नाव आणि पासवर्ड भरा.');return}
  try{
-  db=window.supabase.createClient(url,key);
-  localStorage.setItem("sms_sb_url",url);
-  localStorage.setItem("sms_sb_key",key);
-  $("authMsg").textContent="कनेक्शन झाले. लॉगिन करा.";
-  db.auth.getSession().then(({data,error})=>{if(error)$("authMsg").textContent=error.message;else if(data.session)startApp(data.session.user)});
- }catch(e){$("authMsg").textContent=e.message}
+  const {data,error}=await sb.from('users').select('*').eq('username',username).eq('password',password).limit(1);
+  if(error)throw error;
+  if(!data||!data.length){showMsg('authMsg','लॉगिन तपशील चुकीचे आहेत किंवा users टेबलमध्ये खाते नाही.');return}
+  if(data[0].status&&String(data[0].status).toLowerCase()!=='active'){showMsg('authMsg','हे खाते बंद आहे. प्रशासकाशी संपर्क करा.');return}
+  currentUser=data[0];$('authPage').classList.add('hidden');$('app').classList.remove('hidden');$('userLabel').textContent=username;
+  $('sDate').value=today();$('eDate').value=today();await refreshAll();
+ }catch(e){showMsg('authMsg','लॉगिन त्रुटी: '+(e.message||e))}
 }
-async function ensureClient(){
- if(db)return true;
- const url=$("sbUrl").value.trim()||localStorage.getItem("sms_sb_url")||"";
- const key=$("sbKey").value.trim()||localStorage.getItem("sms_sb_key")||"";
- if(!url||!key){$("authMsg").textContent="आधी Supabase URL आणि public key भरा.";return false}
- try{db=window.supabase.createClient(url,key);return true}catch(e){$("authMsg").textContent=e.message;return false}
-}
-async function signIn(){
- if(!await ensureClient())return;
- const email=$("email").value.trim(),password=$("password").value;
- if(!email||!password){$("authMsg").textContent="ईमेल आणि पासवर्ड भरा.";return}
- $("authMsg").textContent="लॉगिन होत आहे...";
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){$("authMsg").textContent="लॉगिन अयशस्वी: "+error.message;return}
- startApp(data.user);
-}
-async function signUp(){
- if(!await ensureClient())return;
- const email=$("email").value.trim(),password=$("password").value;
- if(!email||password.length<6){$("authMsg").textContent="ईमेल भरा आणि किमान 6 अक्षरांचा पासवर्ड द्या.";return}
- const {data,error}=await db.auth.signUp({email,password});
- if(error){$("authMsg").textContent=error.message;return}
- if(data.session&&data.user)startApp(data.user);
- else $("authMsg").textContent="खाते तयार झाले. ईमेल पुष्टी करून लॉगिन करा.";
-}
-async function logout(){
- if(db)await db.auth.signOut();
- currentUser=null;$("app").classList.add("hidden");$("authPage").classList.remove("hidden");
-}
-function startApp(user){
- currentUser=user;$("authPage").classList.add("hidden");$("app").classList.remove("hidden");
- $("userInfo").textContent=user.email||"लॉगिन केलेले खाते";
- $("sDate").value=today();$("eDate").value=today();
- $("rFrom").value=today().slice(0,8)+"01";$("rTo").value=today();
- refreshAll();
-}
-function updateClock(){
- const d=new Date();
- $("clock").textContent=d.toLocaleDateString("mr-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"})+"\n"+d.toLocaleTimeString("en-IN");
-}
-updateClock();setInterval(updateClock,1000);
-
-document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
-function navigate(page){
- document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- $("page-"+page).classList.remove("hidden");
- if(page==="reports")renderReport();
- if(page==="search")renderSearch();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function setSubtab(tab){
- const customer=tab==="customer";
- $("subCustomer").classList.toggle("hidden",!customer);
- $("subService").classList.toggle("hidden",customer);
- $("tabCustomer").classList.toggle("active",customer);
- $("tabService").classList.toggle("active",!customer);
- if(!customer)fillCustomerSelect($("sCustomer").value);
-}
-async function fetchRows(table){
- const {data,error}=await db.from(table).select("*").order("created_at",{ascending:false});
- if(error)throw error;return data||[];
+function logout(){currentUser=null;$('app').classList.add('hidden');$('authPage').classList.remove('hidden');$('loginPass').value=''}
+function showPage(page,btn){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ $('page-'+page).classList.remove('hidden');
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ if(page==='settings'){$('setUrl').value=localStorage.getItem('sam_sb_url')||'';$('setKey').value=localStorage.getItem('sam_sb_key')||''}
 }
 async function refreshAll(){
- if(!db||!currentUser||loading)return;
- loading=true;
+ if(!sb)return;
  try{
-  [customers,services,expenses]=await Promise.all([fetchRows("customers"),fetchRows("services"),fetchRows("expenses")]);
-  fillCustomerSelect();renderMetrics();renderCustomers();renderServices();renderExpenses();renderPending();renderSearch();renderReport();
- }catch(e){showError("डेटा लोड झाला नाही. Supabase टेबल आणि RLS तपासा",e)}
- finally{loading=false}
+  const [c,s,e]=await Promise.all([
+   sb.from('customers').select('*').order('created_at',{ascending:false}),
+   sb.from('services').select('*').order('created_at',{ascending:false}),
+   sb.from('expenses').select('*').order('created_at',{ascending:false})
+  ]);
+  if(c.error)throw c.error;if(s.error)throw s.error;if(e.error)throw e.error;
+  customers=c.data||[];services=s.data||[];expenses=e.data||[];
+  renderAll();
+ }catch(err){alert('डेटा लोड त्रुटी: '+err.message+'\\nSupabase टेबल व परवानग्या तपासा.')}
 }
-function fillCustomerSelect(selected=""){
- $("sCustomer").innerHTML='<option value="">ग्राहक निवडा</option>'+customers.map(c=>`<option value="${esc(c.id)}" ${String(c.id)===String(selected)?"selected":""}>${esc(c.name)} — ${esc(c.mobile)}</option>`).join("");
+function renderAll(){
+ const paid=services.reduce((a,x)=>a+Number(x.paid_fee||0),0);
+ const pending=services.reduce((a,x)=>a+Math.max(0,Number(x.total_fee||0)-Number(x.paid_fee||0)),0);
+ const exp=expenses.reduce((a,x)=>a+Number(x.amount||0),0);
+ $('mPaid').textContent=money(paid);$('mPending').textContent=money(pending);$('mExpense').textContent=money(exp);$('mProfit').textContent=money(paid-exp);
+ $('mCustomers').textContent=customers.length;$('mServices').textContent=services.length;
+ $('mWorkPending').textContent=services.filter(x=>x.status!=='completed').length;$('mCompleted').textContent=services.filter(x=>x.status==='completed').length;
+ $('customerRows').innerHTML=customers.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.mobile||'')}</td><td>${escapeHtml(c.address||'')}</td><td>${escapeHtml((c.visit_date||c.created_at||'').slice(0,10))}</td></tr>`).join('')||'<tr><td colspan="4">ग्राहक नोंद नाही.</td></tr>';
+ $('sCustomer').innerHTML='<option value="">ग्राहक निवडा</option>'+customers.map(c=>`<option value="${c.id}">${escapeHtml(c.name)} - ${escapeHtml(c.mobile||'')}</option>`).join('');
+ $('serviceRows').innerHTML=services.map(s=>{const bal=Math.max(0,Number(s.total_fee||0)-Number(s.paid_fee||0));return `<tr><td>${escapeHtml(s.service_date||'')}</td><td>${escapeHtml(s.customer_name||'')}</td><td>${escapeHtml(s.service_type||'')}</td><td>${money(s.total_fee)}</td><td>${money(s.paid_fee)}</td><td>${money(bal)}</td><td><span class="badge ${s.status==='completed'?'green':'orange'}">${s.status==='completed'?'पूर्ण':'प्रलंबित'}</span></td><td><button class="light" onclick="printReceipt('${s.id}')">पावती</button> <button class="whatsapp" onclick="sendWhatsApp('${s.id}')">WhatsApp</button></td></tr>`}).join('')||'<tr><td colspan="8">सेवा नोंद नाही.</td></tr>';
+ $('expenseRows').innerHTML=expenses.map(x=>`<tr><td>${escapeHtml(x.expense_date||'')}</td><td>${escapeHtml(x.category||'')}</td><td>${money(x.amount)}</td><td>${escapeHtml(x.note||'')}</td></tr>`).join('')||'<tr><td colspan="4">खर्च नोंद नाही.</td></tr>';
+ const due=services.filter(s=>Number(s.total_fee||0)>Number(s.paid_fee||0));
+ $('pendingList').innerHTML=due.length?'<div class="table-wrap"><table><thead><tr><th>ग्राहक</th><th>सेवा</th><th>बाकी</th></tr></thead><tbody>'+due.map(s=>`<tr><td>${escapeHtml(s.customer_name||'')}</td><td>${escapeHtml(s.service_type||'')}</td><td>${money(Number(s.total_fee)-Number(s.paid_fee))}</td></tr>`).join('')+'</tbody></table></div>':'बाकी रक्कम नाही.';
+ searchCustomers();
 }
-function metric(label,value){return `<div class="metric"><div class="label">${label}</div><div class="value">${value}</div></div>`}
-function renderMetrics(){
- const t=today(),ts=services.filter(s=>(s.service_date||s.created_at?.slice(0,10))===t),te=expenses.filter(e=>(e.expense_date||e.created_at?.slice(0,10))===t);
- const income=ts.reduce((a,s)=>a+Number(s.paid_fee||0),0),expense=te.reduce((a,e)=>a+Number(e.amount||0),0),due=services.reduce((a,s)=>a+balance(s),0);
- $("metrics").innerHTML=metric("आजची जमा रक्कम",money(income))+metric("आजचा खर्च",money(expense))+metric("आजचा जमा − खर्च",money(income-expense))+metric("एकूण बाकी रक्कम",money(due))+metric("एकूण ग्राहक",customers.length);
- $("todayServices").innerHTML=tableServices(ts);
- $("recentPending").innerHTML=tableServices(services.filter(s=>balance(s)>0).slice(0,8));
+async function addCustomer(){
+ const name=$('cName').value.trim();if(!name){showMsg('customerMsg','ग्राहकाचे नाव आवश्यक आहे.');return}
+ const row={name,mobile:$('cMobile').value.trim(),address:$('cAddress').value.trim(),identity_ref:$('cRef').value.trim(),visit_date:today()};
+ try{const {error}=await sb.from('customers').insert(row);if(error)throw error;
+  ['cName','cMobile','cAddress','cRef'].forEach(id=>$(id).value='');showMsg('customerMsg','ग्राहक सेव्ह झाला.',true);await refreshAll()
+ }catch(e){showMsg('customerMsg','सेव्ह त्रुटी: '+e.message)}
 }
-async function saveCustomer(){
- const id=$("cId").value,name=$("cName").value.trim(),mobile=$("cMobile").value.trim();
- if(!name||!mobile){alert("ग्राहकाचे नाव आणि मोबाईल नंबर भरा.");return}
- const payload={name,mobile,address:$("cAddress").value.trim(),identity_ref:$("cIdentity").value.trim(),visit_date:today()};
- try{
-  const {error}=id?await db.from("customers").update(payload).eq("id",id):await db.from("customers").insert(payload);
-  if(error)throw error;
-  resetCustomerForm();await refreshAll();alert(id?"ग्राहक अपडेट झाला.":"ग्राहक सेव्ह झाला.");
- }catch(e){showError("ग्राहक सेव्ह झाला नाही",e)}
+async function addService(){
+ const customer=customers.find(c=>String(c.id)===$('sCustomer').value);
+ if(!customer){showMsg('serviceMsg','कृपया ग्राहक निवडा.');return}
+ const total=Number($('sTotal').value||0),paid=Number($('sPaid').value||0);
+ if(total<0||paid<0||paid>total){showMsg('serviceMsg','रक्कम योग्य भरा. जमा रक्कम एकूण शुल्कापेक्षा जास्त नसावी.');return}
+ const row={customer_id:customer.id,customer_name:customer.name,service_type:$('sType').value,total_fee:total,paid_fee:paid,service_date:$('sDate').value||today(),status:$('sStatus').value,note:$('sNote').value.trim()};
+ try{const {data,error}=await sb.from('services').insert(row).select().single();if(error)throw error;
+  $('sTotal').value='0';$('sPaid').value='0';$('sNote').value='';showMsg('serviceMsg','सेवा नोंदवली. पावती तयार आहे.',true);await refreshAll();if(data)printReceipt(data.id)
+ }catch(e){showMsg('serviceMsg','सेव्ह त्रुटी: '+e.message)}
 }
-function resetCustomerForm(){
- ["cId","cName","cMobile","cAddress","cIdentity"].forEach(id=>$(id).value="");
- $("customerFormTitle").textContent="ग्राहक नोंदणी";
+async function addExpense(){
+ const category=$('eCategory').value.trim(),amount=Number($('eAmount').value||0);
+ if(!category||amount<=0){showMsg('expenseMsg','खर्चाचा प्रकार आणि योग्य रक्कम भरा.');return}
+ const row={category,amount,expense_date:$('eDate').value||today(),note:$('eNote').value.trim()};
+ try{const {error}=await sb.from('expenses').insert(row);if(error)throw error;
+  ['eCategory','eAmount','eNote'].forEach(id=>$(id).value='');showMsg('expenseMsg','खर्च सेव्ह झाला.',true);await refreshAll()
+ }catch(e){showMsg('expenseMsg','सेव्ह त्रुटी: '+e.message)}
 }
-function editCustomer(id){
- const c=customers.find(x=>String(x.id)===String(id));if(!c)return;
- $("cId").value=c.id;$("cName").value=c.name||"";$("cMobile").value=c.mobile||"";
- $("cAddress").value=c.address||"";$("cIdentity").value=c.identity_ref||"";
- $("customerFormTitle").textContent="ग्राहक माहिती एडिट करा";
- navigate("customerservices");setSubtab("customer");
+function getService(id){return services.find(s=>String(s.id)===String(id))}
+function receiptHTML(s){
+ const bal=Math.max(0,Number(s.total_fee||0)-Number(s.paid_fee||0));
+ return `<div style="max-width:650px;margin:20px auto;border:2px solid #1769aa;border-radius:14px;overflow:hidden;font-family:Arial,sans-serif;color:#172033"><div style="background:linear-gradient(120deg,#123a72,#1769aa);color:white;text-align:center;padding:22px"><h1 style="margin:0">समृद्धी मल्टी सर्विसेस</h1><p style="margin:6px 0 0">सेवा पावती</p></div><div style="padding:22px"><p><b>पावती तारीख:</b> ${escapeHtml(s.service_date||today())}</p><p><b>ग्राहकाचे नाव:</b> ${escapeHtml(s.customer_name||'')}</p><p><b>सेवा:</b> ${escapeHtml(s.service_type||'')}</p><hr><p><b>एकूण शुल्क:</b> ${money(s.total_fee)}</p><p style="color:green"><b>जमा रक्कम:</b> ${money(s.paid_fee)}</p><p style="color:#c62828"><b>बाकी रक्कम:</b> ${money(bal)}</p><p><b>कामाची स्थिती:</b> ${s.status==='completed'?'काम पूर्ण':'काम प्रलंबित'}</p><hr><p style="text-align:center;color:#1769aa"><b>आपल्या सेवेसाठी धन्यवाद!</b></p></div></div>`;
 }
-async function deleteCustomer(id){
- const c=customers.find(x=>String(x.id)===String(id));
- if(!confirm(`"${c?.name||"हा ग्राहक"}" हटवायचा आहे?`))return;
- try{const {error}=await db.from("customers").delete().eq("id",id);if(error)throw error;await refreshAll();alert("ग्राहक हटवला.")}
- catch(e){showError("ग्राहक हटवता आला नाही",e)}
+function printReceipt(id){
+ const s=getService(id);if(!s)return;const w=window.open('','_blank');if(!w){alert('पॉपअप परवानगी द्या.');return}
+ w.document.write('<html><head><title>सेवा पावती</title></head><body>'+receiptHTML(s)+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close()
 }
-function renderCustomers(){
- const term=($("customerFilter")?.value||"").toLowerCase();
- const list=customers.filter(c=>(c.name+" "+c.mobile+" "+(c.address||"")).toLowerCase().includes(term));
- $("customerTable").innerHTML=list.length?`<div class="table-wrap"><table><thead><tr><th>नाव</th><th>मोबाईल</th><th>पत्ता</th><th>तारीख</th><th>कृती</th></tr></thead><tbody>${list.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.mobile)}</td><td>${esc(c.address||"-")}</td><td>${dateText(c.visit_date)}</td><td><div class="actions"><button onclick="editCustomer('${esc(c.id)}')">एडिट</button><button class="gray" onclick="customerHistory('${esc(c.id)}')">इतिहास</button><button class="danger" onclick="deleteCustomer('${esc(c.id)}')">डिलीट</button></div></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">ग्राहक सापडले नाहीत.</div>';
+function sendWhatsApp(id){
+ const s=getService(id);if(!s)return;
+ const c=customers.find(x=>String(x.id)===String(s.customer_id));
+ const mobile=String(c?.mobile||'').replace(/\D/g,'');
+ if(mobile.length!==10){alert('ग्राहकाचा 10 अंकी मोबाईल नंबर उपलब्ध नाही.');return}
+ const bal=Math.max(0,Number(s.total_fee||0)-Number(s.paid_fee||0));
+ const msg=`🙏 नमस्कार ${s.customer_name} जी,\\n\\n🏢 *समृद्धी मल्टी सर्विसेस*\\n🧾 *सेवा पावती*\\n━━━━━━━━━━━━━━\\n🔹 सेवा: ${s.service_type}\\n📅 तारीख: ${s.service_date}\\n💰 एकूण शुल्क: ${money(s.total_fee)}\\n✅ जमा रक्कम: ${money(s.paid_fee)}\\n⏳ बाकी रक्कम: ${money(bal)}\\n📌 स्थिती: ${s.status==='completed'?'काम पूर्ण':'काम प्रलंबित'}\\n━━━━━━━━━━━━━━\\nआपल्या विश्वासाबद्दल धन्यवाद!`;
+ window.open('https://wa.me/91'+mobile+'?text='+encodeURIComponent(msg),'_blank')
 }
-function calculatePending(){
- $("sPending").value=Math.max(0,(Number($("sTotal").value)||0)-(Number($("sPaid").value)||0)).toFixed(2);
+function searchCustomers(){
+ const q=($('searchBox')?.value||'').toLowerCase().trim();
+ const list=customers.filter(c=>(String(c.name||'').toLowerCase().includes(q)||String(c.mobile||'').includes(q)));
+ if($('searchRows'))$('searchRows').innerHTML=list.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.mobile||'')}</td><td>${escapeHtml(c.address||'')}</td></tr>`).join('')||'<tr><td colspan="3">माहिती सापडली नाही.</td></tr>';
 }
-function resetServiceForm(){
- ["sId","sType","sTotal","sPaid","sNote"].forEach(id=>$(id).value="");
- $("sCustomer").value="";$("sDate").value=today();$("sStatus").value="pending";$("sPayment").value="Cash";$("sPending").value="0.00";
- $("serviceFormTitle").textContent="नवीन सर्व्हिस / पावती";
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function downloadCSV(type){
+ const map={customers:{data:customers,keys:['name','mobile','address','identity_ref','visit_date'],heads:['नाव','मोबाईल','पत्ता','संदर्भ','तारीख']},services:{data:services,keys:['service_date','customer_name','service_type','total_fee','paid_fee','status','note'],heads:['तारीख','ग्राहक','सेवा','एकूण शुल्क','जमा','स्थिती','टीप']},expenses:{data:expenses,keys:['expense_date','category','amount','note'],heads:['तारीख','खर्च प्रकार','रक्कम','तपशील']}};
+ const x=map[type];const csv='\\ufeff'+[x.heads,...x.data.map(r=>x.keys.map(k=>r[k]))].map(row=>row.map(csvCell).join(',')).join('\\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=type+'-report.csv';a.click();URL.revokeObjectURL(a.href)
 }
-async function saveService(){
- const id=$("sId").value,c=customers.find(x=>String(x.id)===String($("sCustomer").value)),type=$("sType").value;
- const total=Number($("sTotal").value),paid=Number($("sPaid").value);
- if(!c){alert("ग्राहक निवडा.");return}
- if(!type){alert("सर्व्हिस प्रकार निवडा.");return}
- if(!Number.isFinite(total)||total<0||!Number.isFinite(paid)||paid<0){alert("शुल्क योग्य भरा.");return}
- if(paid>total&&!confirm("जमा रक्कम एकूण शुल्कापेक्षा जास्त आहे. पुढे जायचे?"))return;
- const payload={customer_id:c.id,customer_name:c.name,service_type:type,total_fee:total,paid_fee:paid,service_date:$("sDate").value||today(),status:$("sStatus").value,note:[$("sPayment").value,$("sNote").value.trim()].filter(Boolean).join(" | ")};
- try{
-  const {error}=id?await db.from("services").update(payload).eq("id",id):await db.from("services").insert(payload);
-  if(error)throw error;
-  if(!id){
-   const due=Math.max(0,total-paid);
-   await sendWhatsAppAutomatic("service_receipt",c.mobile,[c.name,type,money(total),money(paid),money(due)]);
-   if(due>0)await sendWhatsAppAutomatic("pending_reminder",c.mobile,[c.name,type,money(due)]);
-  }
-  resetServiceForm();await refreshAll();alert(id?"सर्व्हिस अपडेट झाली.":"सर्व्हिस सेव्ह झाली.");
- }catch(e){showError("सर्व्हिस सेव्ह झाली नाही",e)}
+function downloadBackup(){
+ const data={backup_date:new Date().toISOString(),customers,services,expenses};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='samruddhi-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)
 }
-function editService(id){
- const s=services.find(x=>String(x.id)===String(id));if(!s)return;
- $("sId").value=s.id;fillCustomerSelect(s.customer_id);$("sType").value=s.service_type||"";
- $("sTotal").value=Number(s.total_fee||0);$("sPaid").value=Number(s.paid_fee||0);
- $("sDate").value=s.service_date||today();$("sStatus").value=s.status||"pending";
- const parts=(s.note||"").split(" | "),methods=["Cash","UPI","Bank","Other"];
- $("sPayment").value=methods.includes(parts[0])?parts[0]:"Cash";
- $("sNote").value=methods.includes(parts[0])?parts.slice(1).join(" | "):(s.note||"");
- calculatePending();$("serviceFormTitle").textContent="सर्व्हिस / पेमेंट अपडेट करा";
- navigate("customerservices");setSubtab("service");
+function saveSettings(){
+ const url=$('setUrl').value.trim(),key=$('setKey').value.trim();
+ if(!url||!key){showMsg('settingsMsg','URL आणि Key दोन्ही भरा.');return}
+ localStorage.setItem('sam_sb_url',url);localStorage.setItem('sam_sb_key',key);sb=window.supabase.createClient(url,key);showMsg('settingsMsg','सेटिंग सेव्ह झाले. पुन्हा लॉगिन करा.',true)
 }
-async function deleteService(id){
- if(!confirm("ही सर्व्हिस नोंद हटवायची आहे?"))return;
- try{const {error}=await db.from("services").delete().eq("id",id);if(error)throw error;await refreshAll()}
- catch(e){showError("सर्व्हिस हटवता आली नाही",e)}
-}
-async function markCompleted(id){
- const s=services.find(x=>String(x.id)===String(id));if(!s)return;
- try{
-  const {error}=await db.from("services").update({status:"completed"}).eq("id",id);
-  if(error)throw error;
-  const c=customers.find(x=>String(x.id)===String(s.customer_id));
-  if(c)await sendWhatsAppAutomatic("work_completed",c.mobile,[c.name,s.service_type]);
-  await refreshAll();
- }catch(e){showError("कामाची स्थिती बदलता आली नाही",e)}
-}
-async function quickPayment(id){
- const s=services.find(x=>String(x.id)===String(id));if(!s)return;
- const due=balance(s);if(due<=0){alert("पूर्ण पैसे जमा आहेत.");return}
- const val=prompt("बाकी रक्कम: "+money(due)+"\nआता किती पैसे जमा झाले?",due.toFixed(2));
- if(val===null)return;const amount=Number(val);
- if(!Number.isFinite(amount)||amount<=0){alert("योग्य रक्कम टाका.");return}
- const paid=Number(s.paid_fee||0)+amount;
- try{
-  const {error}=await db.from("services").update({paid_fee:paid}).eq("id",id);
-  if(error)throw error;
-  await refreshAll();alert("पेमेंट अपडेट झाले. बाकी: "+money(Math.max(0,Number(s.total_fee||0)-paid)));
- }catch(e){showError("पेमेंट अपडेट झाले नाही",e)}
-}
-function tableServices(list){
- if(!list.length)return '<div class="empty">नोंदी उपलब्ध नाहीत.</div>';
- return `<div class="table-wrap"><table><thead><tr><th>तारीख</th><th>ग्राहक</th><th>सर्व्हिस</th><th>एकूण</th><th>जमा</th><th>बाकी</th><th>काम</th><th>कृती</th></tr></thead><tbody>${list.map(s=>`<tr><td>${dateText(s.service_date||s.created_at?.slice(0,10))}</td><td>${esc(s.customer_name||"-")}</td><td>${esc(s.service_type||"-")}</td><td>${money(s.total_fee)}</td><td>${money(s.paid_fee)}</td><td><b>${money(balance(s))}</b></td><td><span class="badge ${s.status==="completed"?"green":"orange"}">${s.status==="completed"?"पूर्ण":"बाकी"}</span></td><td><div class="actions"><button onclick="receipt('${esc(s.id)}')">पावती</button><button class="whatsapp" onclick="whatsappReceipt('${esc(s.id)}')">पावती WhatsApp</button><button onclick="editService('${esc(s.id)}')">एडिट</button><button class="success" onclick="quickPayment('${esc(s.id)}')">पैसे जमा</button><button class="gray" onclick="markCompleted('${esc(s.id)}')" ${s.status==="completed"?"disabled":""}>काम पूर्ण</button><button class="whatsapp" onclick="whatsappPending('${esc(s.id)}')" ${balance(s)<=0?"disabled":""}>बाकी मेसेज</button><button class="whatsapp" onclick="whatsappCompleted('${esc(s.id)}')" ${s.status!=="completed"?"disabled":""}>पूर्ण मेसेज</button><button class="danger" onclick="deleteService('${esc(s.id)}')">डिलीट</button></div></td></tr>`).join("")}</tbody></table></div>`;
-}
-function renderServices(){
- const term=($("serviceFilter")?.value||"").toLowerCase();
- $("serviceTable").innerHTML=tableServices(services.filter(s=>(s.customer_name+" "+s.service_type+" "+(s.note||"")).toLowerCase().includes(term)));
-}
-function renderPending(){
- const due=services.filter(s=>balance(s)>0),work=services.filter(s=>s.status!=="completed");
- $("pendingMetrics").innerHTML=metric("एकूण बाकी",money(due.reduce((a,s)=>a+balance(s),0)))+metric("बाकी सर्व्हिसेस",due.length)+metric("अपूर्ण कामे",work.length);
- $("pendingTable").innerHTML=tableServices(due);$("pendingWorkTable").innerHTML=tableServices(work);
-}
-async function saveExpense(){
- const id=$("eId").value,title=$("eTitle").value.trim(),amount=Number($("eAmount").value);
- if(!title||!Number.isFinite(amount)||amount<=0){alert("खर्चाचे नाव आणि योग्य रक्कम भरा.");return}
- const payload={title,amount,expense_date:$("eDate").value||today(),payment_method:$("eMethod").value};
- try{const {error}=id?await db.from("expenses").update(payload).eq("id",id):await db.from("expenses").insert(payload);if(error)throw error;resetExpenseForm();await refreshAll();alert("खर्च सेव्ह झाला.")}
- catch(e){showError("खर्च सेव्ह झाला नाही",e)}
-}
-function resetExpenseForm(){["eId","eTitle","eAmount"].forEach(id=>$(id).value="");$("eDate").value=today();$("eMethod").value="Cash"}
-function editExpense(id){
- const e=expenses.find(x=>String(x.id)===String(id));if(!e)return;
- $("eId").value=e.id;$("eTitle").value=e.title||"";$("eAmount").value=e.amount||0;$("eDate").value=e.expense_date||today();$("eMethod").value=e.payment_method||"Cash";navigate("expenses");
-}
-async function deleteExpense(id){
- if(!confirm("हा खर्च हटवायचा आहे?"))return;
- try{const {error}=await db.from("expenses").delete().eq("id",id);if(error)throw error;await refreshAll()}
- catch(e){showError("खर्च हटवता आला नाही",e)}
-}
-function renderExpenses(){
- $("expenseTable").innerHTML=expenses.length?`<div class="table-wrap"><table><thead><tr><th>तारीख</th><th>खर्च</th><th>रक्कम</th><th>पेमेंट</th><th>कृती</th></tr></thead><tbody>${expenses.map(e=>`<tr><td>${dateText(e.expense_date||e.created_at?.slice(0,10))}</td><td>${esc(e.title)}</td><td>${money(e.amount)}</td><td>${esc(e.payment_method||"-")}</td><td><div class="actions"><button onclick="editExpense('${esc(e.id)}')">एडिट</button><button class="danger" onclick="deleteExpense('${esc(e.id)}')">डिलीट</button></div></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">खर्च नोंदी नाहीत.</div>';
-}
-function renderSearch(){
- if(!$("searchResults"))return;
- const term=($("globalSearch")?.value||"").trim().toLowerCase();
- if(!term){$("searchResults").innerHTML='<div class="empty">नाव किंवा मोबाईल नंबर टाका.</div>';return}
- const found=customers.filter(c=>(c.name+" "+c.mobile+" "+(c.address||"")).toLowerCase().includes(term));
- $("searchResults").innerHTML=found.length?`<div class="table-wrap"><table><thead><tr><th>नाव</th><th>मोबाईल</th><th>पत्ता</th><th>कृती</th></tr></thead><tbody>${found.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.mobile)}</td><td>${esc(c.address||"-")}</td><td><div class="actions"><button onclick="editCustomer('${esc(c.id)}')">एडिट</button><button class="gray" onclick="customerHistory('${esc(c.id)}')">इतिहास</button></div></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">ग्राहक सापडला नाही.</div>';
-}
-function customerHistory(id){
- const c=customers.find(x=>String(x.id)===String(id));if(!c)return;
- const list=services.filter(s=>String(s.customer_id)===String(id));
- alert("ग्राहक: "+c.name+"\nमोबाईल: "+c.mobile+"\nसर्व्हिसेस: "+list.length+"\nएकूण शुल्क: "+money(list.reduce((a,s)=>a+Number(s.total_fee||0),0))+"\nएकूण जमा: "+money(list.reduce((a,s)=>a+Number(s.paid_fee||0),0))+"\nबाकी: "+money(list.reduce((a,s)=>a+balance(s),0)));
-}
-
-// Optional automatic WhatsApp via secured Supabase Edge Function.
-// Requires approved Meta templates and Supabase secrets. Disabled by default.
-async function sendWhatsAppAutomatic(template,mobile,params){
- if(!WHATSAPP_AUTO_ENABLED)return;
- if(!db){console.warn("Supabase client not connected; auto WhatsApp skipped.");return}
- try{
-  const {data,error}=await db.functions.invoke("whatsapp-send",{body:{template,mobile,params}});
-  if(error)throw error;
-  console.info("WhatsApp API response:",data);
- }catch(e){
-  console.error("Automatic WhatsApp failed:",e);
-  alert("ऑटोमॅटिक WhatsApp मेसेज पाठवता आला नाही. Meta Template/API सेटिंग तपासा.");
- }
-}
-
-// WhatsApp Click-to-Chat: मेसेज WhatsApp मध्ये उघडतो; वापरकर्त्याने Send दाबायचे आहे.
-function whatsappNumber(mobile){
- const digits=String(mobile||"").replace(/\D/g,"");
- if(digits.length===10)return "91"+digits;
- if(digits.length===12&&digits.startsWith("91"))return digits;
- alert("ग्राहकाचा 10 अंकी भारतीय मोबाईल नंबर तपासा.");
- return "";
-}
-function openWhatsApp(mobile,message){
- const number=whatsappNumber(mobile);
- if(!number)return;
- const url="https://wa.me/"+number+"?text="+encodeURIComponent(message);
- window.open(url,"_blank","noopener,noreferrer");
-}
-function whatsappReceipt(id){
- const s=services.find(x=>String(x.id)===String(id));if(!s)return;
- const c=customers.find(x=>String(x.id)===String(s.customer_id));if(!c){alert("ग्राहकाची माहिती सापडली नाही.");return}
- const message=`नमस्कार ${c.name},\n\nसमृद्धी मल्टी सर्विसेस\nसेवा पावती\nसेवा: ${s.service_type}\nतारीख: ${dateText(s.service_date)}\nएकूण शुल्क: ${money(s.total_fee)}\nजमा रक्कम: ${money(s.paid_fee)}\nबाकी रक्कम: ${money(balance(s))}\n\nधन्यवाद!`;
- openWhatsApp(c.mobile,message);
-}
-function whatsappPending(id){
- const s=services.find(x=>String(x.id)===String(id));if(!s)return;
- const c=customers.find(x=>String(x.id)===String(s.customer_id));if(!c){alert("ग्राहकाची माहिती सापडली नाही.");return}
- const due=balance(s);if(due<=0){alert("या ग्राहकाची बाकी रक्कम नाही.");return}
- const message=`नमस्कार ${c.name},\n\nसमृद्धी मल्टी सर्विसेस येथे आपल्या ${s.service_type} या सेवेची ${money(due)} रक्कम बाकी आहे.\n\nकृपया सोयीनुसार बाकी रक्कम जमा करावी.\nधन्यवाद!`;
- openWhatsApp(c.mobile,message);
-}
-function whatsappCompleted(id){
- const s=services.find(x=>String(x.id)===String(id));if(!s)return;
- if(s.status!=="completed"){alert("प्रथम कामाची स्थिती 'पूर्ण' करा.");return}
- const c=customers.find(x=>String(x.id)===String(s.customer_id));if(!c){alert("ग्राहकाची माहिती सापडली नाही.");return}
- const message=`नमस्कार ${c.name},\n\nआपले ${s.service_type} चे काम समृद्धी मल्टी सर्विसेस येथे पूर्ण झाले आहे.\n\nकृपया आवश्यक कागदपत्रे घेण्यासाठी दुकानात भेट द्या.\nधन्यवाद!`;
- openWhatsApp(c.mobile,message);
-}
-
-function receipt(id){
- const s=services.find(x=>String(x.id)===String(id));if(!s)return;
- const c=customers.find(x=>String(x.id)===String(s.customer_id)),w=window.open("","_blank","width=700,height=750");
- if(!w){alert("पावती प्रिंट करण्यासाठी पॉप-अप परवानगी द्या.");return}
- w.document.write(`<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><title>पावती</title><style>body{font-family:Arial,sans-serif;padding:25px;color:#18263a}header{text-align:center;border-bottom:2px solid #1769aa;padding-bottom:15px}h1{color:#164a83}table{width:100%;border-collapse:collapse;margin-top:20px}td{padding:12px;border:1px solid #ccd6e5}.total{font-weight:bold;background:#eef5ff}.center{text-align:center}</style></head><body><header><h1>समृद्धी मल्टी सर्विसेस</h1><p>बाबरा, बालाजी गल्ली, बालाजी मंदिराजवळ</p><p>सेवा पावती</p></header><p><b>तारीख:</b> ${esc(dateText(s.service_date))}</p><p><b>ग्राहक:</b> ${esc(s.customer_name)}</p><p><b>मोबाईल:</b> ${esc(c?.mobile||"-")}</p><table><tr><td>सर्व्हिस</td><td>${esc(s.service_type)}</td></tr><tr><td>एकूण शुल्क</td><td>${money(s.total_fee)}</td></tr><tr><td>जमा रक्कम</td><td>${money(s.paid_fee)}</td></tr><tr class="total"><td>बाकी रक्कम</td><td>${money(balance(s))}</td></tr><tr><td>कामाची स्थिती</td><td>${s.status==="completed"?"पूर्ण":"बाकी"}</td></tr></table><p>नोंद: ${esc(s.note||"-")}</p><p class="center">धन्यवाद! पुन्हा भेट द्या.</p><div class="center"><button onclick="window.print()">पावती प्रिंट करा</button></div></body></html>`);
- w.document.close();
-}
-function renderReport(){
- if(!$("reportOutput"))return;
- const from=$("rFrom").value||"0000-01-01",to=$("rTo").value||"9999-12-31";
- const ss=services.filter(s=>{const d=s.service_date||s.created_at?.slice(0,10)||"";return d>=from&&d<=to});
- const ee=expenses.filter(e=>{const d=e.expense_date||e.created_at?.slice(0,10)||"";return d>=from&&d<=to});
- const total=ss.reduce((a,s)=>a+Number(s.total_fee||0),0),paid=ss.reduce((a,s)=>a+Number(s.paid_fee||0),0),due=ss.reduce((a,s)=>a+balance(s),0),exp=ee.reduce((a,e)=>a+Number(e.amount||0),0);
- $("reportOutput").innerHTML=`<div class="cards">${metric("एकूण शुल्क",money(total))}${metric("जमा रक्कम",money(paid))}${metric("बाकी रक्कम",money(due))}${metric("एकूण खर्च",money(exp))}${metric("जमा − खर्च",money(paid-exp))}</div><div class="panel"><h3>सर्व्हिस रिपोर्ट</h3>${tableServices(ss)}</div><div class="panel"><h3>खर्च रिपोर्ट</h3>${ee.length?`<div class="table-wrap"><table><thead><tr><th>तारीख</th><th>खर्च</th><th>रक्कम</th><th>पद्धत</th></tr></thead><tbody>${ee.map(e=>`<tr><td>${dateText(e.expense_date)}</td><td>${esc(e.title)}</td><td>${money(e.amount)}</td><td>${esc(e.payment_method||"-")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">खर्च नोंदी नाहीत.</div>'}</div>`;
-}
-function downloadFile(name,content,type){
- const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function backupJson(){
- downloadFile("Samruddhi_CSC_Backup_"+today()+".json",JSON.stringify({exported_at:new Date().toISOString(),customers,services,expenses},null,2),"application/json;charset=utf-8");
-}
-function exportCsv(kind){
- const rows=({customers,services,expenses})[kind]||[];
- if(!rows.length){alert("एक्सपोर्ट करण्यासाठी डेटा नाही.");return}
- const headers=[...new Set(rows.flatMap(r=>Object.keys(r)))];
- const csv="\uFEFF"+[headers,...rows.map(r=>headers.map(h=>r[h]??""))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
- downloadFile("Samruddhi_"+kind+"_"+today()+".csv",csv,"text/csv;charset=utf-8");
-}
-(async function init(){
- $("sbUrl").value=localStorage.getItem("sms_sb_url")||"";
- $("sbKey").value=localStorage.getItem("sms_sb_key")||"";
- if(await ensureClient()){
-  const {data,error}=await db.auth.getSession();
-  if(!error&&data.session)startApp(data.session.user);
-  db.auth.onAuthStateChange((event,session)=>{
-   if(event==="SIGNED_IN"&&session&&!currentUser)startApp(session.user);
-   if(event==="SIGNED_OUT"&&currentUser){currentUser=null;$("app").classList.add("hidden");$("authPage").classList.remove("hidden")}
-  });
- }
-})();
+window.addEventListener('load',()=>{initDB();$('sDate').value=today();$('eDate').value=today()});
 </script>
 </body>
 </html>
