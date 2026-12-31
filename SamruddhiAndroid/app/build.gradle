@@ -1,8 +1,13 @@
-plugins { id 'com.android.application' }
+
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
 
 android {
     namespace 'in.samruddhi.multiservices'
     compileSdk 35
+
     defaultConfig {
         applicationId 'in.samruddhi.multiservices'
         minSdk 23
