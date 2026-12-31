@@ -1,42 +1,91 @@
+
 package in.samruddhi.multiservices
 
 import android.app.Activity
 import android.os.Bundle
 import android.webkit.WebChromeClient
-import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.WebSettings
 import android.content.Intent
 import android.net.Uri
+import android.view.View
+import android.graphics.Color
 
 class MainActivity : Activity() {
-    private lateinit var web: WebView
+
+    private lateinit var webView: WebView
+
+    @Suppress("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        web = WebView(this)
-        web.settings.javaScriptEnabled = true
-        web.settings.domStorageEnabled = true
-        web.settings.databaseEnabled = true
-        web.settings.allowFileAccess = true
-        web.settings.javaScriptCanOpenWindowsAutomatically = true
-        web.webChromeClient = WebChromeClient()
-        web.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                val url = request.url.toString()
-                if (url.startsWith("https://") || url.startsWith("http://") ||
-                    url.startsWith("whatsapp://") || url.startsWith("intent://")) {
-                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
-                    catch (_: Exception) { }
+
+        window.statusBarColor = Color.rgb(13, 45, 91)
+        window.navigationBarColor = Color.rgb(16, 42, 78)
+
+        webView = WebView(this)
+
+        webView.setBackgroundColor(Color.WHITE)
+
+        webView.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            databaseEnabled = true
+            allowFileAccess = true
+            allowContentAccess = true
+            javaScriptCanOpenWindowsAutomatically = true
+            setSupportMultipleWindows(true)
+            mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+            cacheMode = WebSettings.LOAD_DEFAULT
+        }
+
+        webView.webChromeClient = WebChromeClient()
+
+        webView.webViewClient = object : WebViewClient() {
+
+            override fun shouldOverrideUrlLoading(
+                view: WebView,
+                url: String
+            ): Boolean {
+                if (url.startsWith("file:///android_asset/")) {
+                    return false
+                }
+
+                if (url.startsWith("http://") ||
+                    url.startsWith("https://") ||
+                    url.startsWith("whatsapp://") ||
+                    url.startsWith("intent://")) {
+                    try {
+                        startActivity(
+                            Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        )
+                    } catch (_: Exception) {
+                    }
                     return true
                 }
+
                 return false
             }
         }
-        setContentView(web)
-        web.loadUrl("file:///android_asset/index.html")
+
+        setContentView(webView)
+
+        webView.loadUrl("file:///android_asset/index.html")
     }
-    @Suppress("DEPRECATION")
+
+    @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (this::web.isInitialized && web.canGoBack()) web.goBack() else super.onBackPressed()
+        if (::webView.isInitialized && webView.canGoBack()) {
+            webView.goBack()
+        } else {
+            super.onBackPressed()
+        }
+    }
+
+    override fun onDestroy() {
+        if (::webView.isInitialized) {
+            webView.destroy()
+        }
+        super.onDestroy()
     }
 }
